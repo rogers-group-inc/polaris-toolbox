@@ -121,8 +121,8 @@ All assets < Device type < OS < Manufacturer < Model < Tag < Region < IP block <
 ## A device that goes down hands off its response-time and loss alerts (rule 29)
 
 When a device is confirmed `down`, its open alerts on readings made of the outage clear as
-*superseded*: `responseTimeMs`, `probeLossPct`, and the failing-minutes fields
-(`telemetryFailingMinutes`, `systemInfoFailingMinutes`). No "resolved" is sent and no reset
+*superseded*: `responseTimeMs`, `probeLossPct`, and the failed-polls fields
+(`telemetryFailedPolls`, `systemInfoFailedPolls`, `sensorFailedPolls`, `storageFailedPolls`). No "resolved" is sent and no reset
 actions run. Nothing new fires on those readings until the device comes back, then a still-bad
 condition fires again once its hold is met. A composite hands off only when every condition in it
 would.

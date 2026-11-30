@@ -118,8 +118,8 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 ## Asset state fields (`asset_state.field`)
 
 **Device-wide:** `monitorStatus`, `status`, `consecutiveFailures`, `dependencySuppressed`,
-`quarantined`, `fortilinkStatus`, `firmwareVsPrimary`, `telemetryFailingMinutes`,
-`systemInfoFailingMinutes`, `tag`.
+`quarantined`, `fortilinkStatus`, `firmwareVsPrimary`, `telemetryFailedPolls`,
+`systemInfoFailedPolls`, `sensorFailedPolls`, `storageFailedPolls`, `tag`.
 **Per component:** `ifOperStatus`, `ifAdminStatus`, `ifIpAddress`, `poeStatus`,
 `ipsecStatus`, `sdwanRuleStatus`, `sdwanSelectedMember`, `sdwanMemberState`.
 
@@ -131,7 +131,7 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 | `dependencySuppressed`, `quarantined` | `true` / `false` | |
 | `fortilinkStatus` | `up` `down` `unknown` | the parent FortiGate's view of the FortiLink / CAPWAP link (rule 59). "Stopped seeing it at all" is `!= up`. Read on the device's **interface** interval and only while interface polling is on (rule 59a), so a `forPolls` hold counts interface polls: 3 ≈ 30 min at the default |
 | `firmwareVsPrimary` | `current` `older` `newer` | against the Repository's primary image (rule 87). The usual rule is `!= current` |
-| `telemetryFailingMinutes` / `systemInfoFailingMinutes` | minutes | how long that stream's polls have failed (rule 118). The usual rule is `>= 60`. A stream that is never polled gives no reading |
+| `telemetryFailedPolls` / `systemInfoFailedPolls` / `sensorFailedPolls` / `storageFailedPolls` | polls | how many polls IN A ROW of CPU & memory / interfaces / hardware sensors / storage have failed (rule 118(b)); `0` when healthy, reset by one success. Counted in polls so a threshold survives an interval change; the usual rule is `>= 3`, the four OR-ed together to cover every stream. No `forPolls` hold needed. A stream that is never polled gives no reading; storage counts only SNMP / SSH / WinRM storage polls. The minutes fields `telemetryFailingMinutes` / `systemInfoFailingMinutes` are retired and no longer validate |
 | `tag` | a tag name | `==` / `!=` only. The value is the bare tag name; a region keeps its `region:` prefix |
 | `ifOperStatus` / `ifAdminStatus` | the port's status (e.g. `down`) | only **pinned** ports. `ifOperStatus` reads only admin-up ports |
 | `ifIpAddress` | an address string | `==` / `!=`. `!= 0.0.0.0` means "the port has an address" |
