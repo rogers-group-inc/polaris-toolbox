@@ -44,7 +44,7 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 | `ifInErrorRate` / `ifOutErrorRate` | errors/s | `ifNamePattern` |
 | `fcCrcErrorRate` / `fcLinkFailureRate` / `fcSyncLossRate` / `fcSignalLossRate` / `fcInvalidTxWordRate` | per **minute** | `ifNamePattern` (pinned fibre-channel ports only; a cleared counter gives no reading — rule 159a) |
 | `ifInBps` / `ifOutBps` | bps | `ifNamePattern` |
-| `sdwanLatencyMs` / `sdwanJitterMs` / `sdwanPacketLoss` | ms / ms / % | `healthCheck`, `link` |
+| `sdwanLatencyMs` / `sdwanJitterMs` / `sdwanPacketLoss` | ms / ms / % | `healthCheck`, `link` (an avg / min / max / median gives a member NO reading while its time window holds a `down` sample, and a poll-count window restarts after one — rule 67(a); alert on a dead member with `sdwanMemberState`) |
 | `ipsecThroughputBps` | bps | `tunnelName` |
 | `customWidgetValue` | the widget's | `widgetId` |
 | `customWidgetLevel` | 0 normal / 1 warning / 2 critical | `widgetId` (optional) |
