@@ -39,6 +39,7 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 | `probeLossPct` | % | — (windowed ratio, see below) |
 | `hwSensorValue` | the sensor's unit | `sensorClass`, `sensorNamePattern` |
 | `hwSensorAlarm` | 0/1 (1 = Alarm) | `sensorClass`, `sensorNamePattern` |
+| `apChannelUtilPct` | % (a FortiAP radio's channel utilization) | `radioBand` (`2.4GHz` / `5GHz` / `6GHz`). One alert per radio; only APs whose CPU & memory is polled over REST API through the controller have readings (rule 204) |
 | `storageUsedPct` / `storageUsedBytes` | % / bytes | `mountPathPattern` |
 | `storageDaysUntilFull` | days | `mountPathPattern` |
 | `ifInErrorRate` / `ifOutErrorRate` | errors/s | `ifNamePattern` |

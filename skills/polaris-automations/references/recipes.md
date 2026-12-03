@@ -300,6 +300,26 @@ expires later than the last one it saw. Needs Polaris rule 85(c).
   is seen, so pair it with recipe 11 to hear that it was renewed.
 - HTTPS checks only. A check that cannot connect has no reading, so `pathOk` stays the outage alert.
 
+## 14. Wireless channel busy for a sustained period (FortiAP)
+
+```json
+{
+  "name": "Wireless channel busy",
+  "enabled": false,
+  "severity": "warning",
+  "trigger": { "type": "asset_metric", "metric": "apChannelUtilPct", "operator": ">", "threshold": 70, "aggregation": "latest", "forPolls": 10 },
+  "scope": { "condition": { "op": "and", "children": [ { "field": "assetType", "operator": "equals", "value": "access_point" } ] } },
+  "reset": { "mode": "auto" },
+  "actions": [ { "type": "notify", "channelId": "<email-channel-id>", "addresses": ["<recipient@example.com>"] } ]
+}
+```
+
+- One alert per radio, named "Radio 2 (5 GHz, ch 36)" (rule 204). `forPolls` counts the AP's
+  CPU & memory polls, so 10 is about ten minutes at a 60-second interval. Narrow to one band
+  with `"dimensionFilter": { "radioBand": "2.4GHz" }`.
+- Readings exist only for FortiAPs whose CPU & memory stream is polled over REST API (through
+  the controlling FortiGate or FortiManager). An SNMP-polled AP never fires. No chart token yet.
+
 ## Add-ons for any recipe
 
 - **Never at night except critical:** `"quietTime": { "ignoreGlobal": true }` keeps a rule paging
