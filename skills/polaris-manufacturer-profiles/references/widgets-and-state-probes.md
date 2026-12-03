@@ -95,6 +95,13 @@ keeps its history). Everything else is under `displayOptions.entityTable`:
 - **State**: `healthyValues` are healthy, `idleValues` are "off on purpose" (not a problem),
   anything else is a problem row. A state column needs at least one healthy value. Read the
   enumeration from the MIB's textual convention, not from another vendor's.
+- **`expectedPattern`** (optional, with `stateLabels.expected`, default "Down by design"): a
+  case-insensitive regular expression on the row NAME. A matching row that would be a problem
+  is shown as down by design instead: never a problem row, never marked, never alerts. A
+  healthy matching row stays healthy. It is for rows built to stay down, such as a NetScaler
+  HTTP-to-HTTPS redirect virtual server (no bound services, DOWN on purpose). Row names are
+  the operator's own convention, so ASK how such rows are named; never ship a guessed pattern
+  in a library profile.
 - **`addressSymbol`** (optional) is the row's own IP address. A firewall VIP that maps to it is
   shown on the row. `portSymbol` is shown beside it.
 - **`columns`**: at most 8. `reading: "raw"` stores the value; `"rate"` stores the change per

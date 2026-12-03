@@ -410,86 +410,6 @@
       "credential": null
     },
     {
-      "key": "w14",
-      "name": "Virtual Server Client Connections",
-      "symbol": "vsvrCurClntConnections",
-      "mib": {
-        "moduleName": "NS-ROOT-MIB",
-        "manufacturer": "Citrix",
-        "model": null
-      },
-      "type": "table",
-      "widgetType": "table",
-      "transform": null,
-      "displayOptions": {},
-      "order": 13,
-      "modelPattern": null,
-      "stateMap": null,
-      "labelSymbol": null,
-      "httpCheck": null,
-      "credential": null
-    },
-    {
-      "key": "w15",
-      "name": "Virtual Server Requests /s",
-      "symbol": "vsvrRequestRate",
-      "mib": {
-        "moduleName": "NS-ROOT-MIB",
-        "manufacturer": "Citrix",
-        "model": null
-      },
-      "type": "table",
-      "widgetType": "table",
-      "transform": null,
-      "displayOptions": {},
-      "order": 14,
-      "modelPattern": null,
-      "stateMap": null,
-      "labelSymbol": null,
-      "httpCheck": null,
-      "credential": null
-    },
-    {
-      "key": "w16",
-      "name": "Virtual Server Bytes In /s",
-      "symbol": "vsvrRxBytesRate",
-      "mib": {
-        "moduleName": "NS-ROOT-MIB",
-        "manufacturer": "Citrix",
-        "model": null
-      },
-      "type": "table",
-      "widgetType": "table",
-      "transform": null,
-      "displayOptions": {},
-      "order": 15,
-      "modelPattern": null,
-      "stateMap": null,
-      "labelSymbol": null,
-      "httpCheck": null,
-      "credential": null
-    },
-    {
-      "key": "w17",
-      "name": "Virtual Server Bytes Out /s",
-      "symbol": "vsvrTxBytesRate",
-      "mib": {
-        "moduleName": "NS-ROOT-MIB",
-        "manufacturer": "Citrix",
-        "model": null
-      },
-      "type": "table",
-      "widgetType": "table",
-      "transform": null,
-      "displayOptions": {},
-      "order": 16,
-      "modelPattern": null,
-      "stateMap": null,
-      "labelSymbol": null,
-      "httpCheck": null,
-      "credential": null
-    },
-    {
       "key": "w18",
       "name": "Virtual Servers",
       "symbol": "vsvrFullName",
@@ -613,7 +533,7 @@
           "maxRows": 200
         }
       },
-      "order": 17,
+      "order": 13,
       "modelPattern": null,
       "stateMap": null,
       "labelSymbol": null,
