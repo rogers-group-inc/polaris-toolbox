@@ -102,6 +102,14 @@ Give the operator these steps, in these words:
 6. **Also applies when** on the profile header, only for alias spellings no Manufacturer
    Alias covers.
 
+**Replacing an uploaded MIB** (a different edition that lacks a symbol a row needs — a row
+reads *no uploaded MIB defines X* while other rows from the same module resolve): a module is
+unique per manufacturer, so the old copy must go first, and Polaris refuses to delete a MIB a
+profile's custom widgets or state probes use — the refusal (409) names the profile and its
+widgets. Delete those widgets or the whole profile, delete the MIB, upload the new copy, then
+import the profile again. The System-tab rows never block the delete; they read *unresolved*
+until the module is back. (Before Polaris commit 538b4faec the refusal read "MIB not found".)
+
 ## Verifying it
 
 - Every configured row's **MIB** cell names the module it resolved from; the header says
