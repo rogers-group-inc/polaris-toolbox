@@ -23,7 +23,7 @@ curl -H "Authorization: Bearer $POLARIS_TOKEN" \
 
 _Gate: automationManagement:read_
 
-The builder vocabulary: the enums every field takes, each metric's dimensions and units, and `stateProbes`, `pathChecks`, `customWidgets` (id → name, for conditions that carry an id) and `dimensionPickers`. Read it once per session; it changes only when Polaris is updated or a profile, path check or widget is added.
+The builder vocabulary: the enums every field takes, each metric's dimensions and units, and `stateProbes`, `pathChecks`, `customWidgets`, `entityTables` (id → name, for conditions that carry an id) and `dimensionPickers`. Read it once per session; it changes only when Polaris is updated or a profile, path check or widget is added.
 
 ### POST /automations
 

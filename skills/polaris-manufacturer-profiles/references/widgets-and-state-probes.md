@@ -64,6 +64,52 @@ A `gauge` / `line` / `value` widget on a table column reads the column's **first
 | `table` | `table` | walk the subtree → `[{index, value}]` per row (numeric where possible). No display options. Point it at one **column**. |
 | `state` | `scalar` or `table` | each reading mapped through `stateMap` to 0/1 and stored as a state sample, which **is alertable per row** in Automations ("…is Alarm"). |
 | `http` | n/a | an HTTP(S) request and its verdict. No symbol, no MIB. |
+| `entityTable` | `table` | a **table with history** (Polaris from 2026-12, business rule 202): every row of a table is kept over time, listed under the cards of the asset's Custom MIB tab, each row with a page of charts. See below. |
+
+## A table with history (`entityTable`)
+
+Use it when the rows of a table are things an operator watches one by one: a load balancer's
+virtual servers, a PDU's outlets, a router's BGP peers. A `table` widget shows only the latest
+value of ONE column, rows named by SNMP index; this type keeps several columns per row, names the
+rows, and keeps history.
+
+The widget's own `symbol` is the **name column** (rows are tracked by name, so a reordered table
+keeps its history). Everything else is under `displayOptions.entityTable`:
+
+```json
+{ "entityTable": {
+  "stateSymbol": "vsvrState", "healthyValues": ["7"], "idleValues": ["4"],
+  "stateLabels": { "ok": "Up", "idle": "Out of service", "problem": "Not up" },
+  "addressSymbol": "vsvrIpAddress", "portSymbol": "vsvrPort",
+  "columns": [
+    { "slot": 1, "label": "Health", "symbol": "vsvrHealth", "reading": "raw", "unit": "%", "chart": null,
+      "scale": 1, "warning": { "op": "below", "value": 75 }, "critical": { "op": "below", "value": 25 }, "inList": true },
+    { "slot": 5, "label": "In", "symbol": "vsvrTotalRequestBytes", "reading": "rate", "unit": "b/s", "chart": "Traffic",
+      "scale": 8, "warning": null, "critical": null, "inList": true }
+  ],
+  "sparkChart": "Traffic", "maxRows": 200 } }
+```
+
+- **Every symbol is a column of the SAME table** as the name column, read from the uploaded MIB
+  like any other symbol. Never write one from memory.
+- **State**: `healthyValues` are healthy, `idleValues` are "off on purpose" (not a problem),
+  anything else is a problem row. A state column needs at least one healthy value. Read the
+  enumeration from the MIB's textual convention, not from another vendor's.
+- **`addressSymbol`** (optional) is the row's own IP address. A firewall VIP that maps to it is
+  shown on the row. `portSymbol` is shown beside it.
+- **`columns`**: at most 8. `reading: "raw"` stores the value; `"rate"` stores the change per
+  second between two polls, for a counter. Prefer a Counter64 total with `"rate"` over a vendor's
+  pre-computed rate column, which is often an OCTET STRING. `scale` multiplies the stored value
+  (8 turns a byte rate into bits per second; use unit `b/s`). `slot` (1-8) is where the column's
+  history is stored: give each column its own and never renumber a column that has history.
+  `chart` groups columns onto one chart on a row's page; `null` = a number only. `warning` and
+  `critical` are `{ "op": "above" | "below", "value": n }`, both on the same side, critical beyond
+  warning. `inList: false` keeps the column off the list and shows it on the row's page.
+- **`maxRows`** rows are kept per device (default 200, at most 500).
+- `transform` is not applied and `type` is always `table`.
+
+Like every widget it polls a device only once switched on for it. Example:
+`profiles/Citrix.manufacturer-profile.json`, widget `w18`.
 
 `format` is `""` (a number with its unit, the default), `duration_s` (the value is seconds,
 shown as "1 h 23 m") or `duration_ticks` (SNMP TimeTicks, hundredths of a second). A `unit`

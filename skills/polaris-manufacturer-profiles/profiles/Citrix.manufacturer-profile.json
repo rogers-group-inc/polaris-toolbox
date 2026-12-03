@@ -1,0 +1,631 @@
+{
+  "format": "polaris.manufacturer-profile",
+  "version": 1,
+  "manufacturer": "Citrix",
+  "matchPattern": "citrix|netscaler",
+  "mibs": [
+    {
+      "moduleName": "NS-ROOT-MIB",
+      "manufacturer": "Citrix",
+      "model": null
+    }
+  ],
+  "metrics": [
+    {
+      "metricKey": "model",
+      "symbol": "sysHardwareVersionDesc",
+      "symbolB": null,
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "mibStdKey": null,
+      "type": "scalar",
+      "transform": null,
+      "aggregate": "none",
+      "label": null,
+      "parsePattern": "^\\s*(\\S.*?)\\s*$",
+      "parseTemplate": null,
+      "sensorColumns": null,
+      "overrides": []
+    },
+    {
+      "metricKey": "serial",
+      "symbol": "sysHardwareSerialNumber",
+      "symbolB": null,
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "mibStdKey": null,
+      "type": "scalar",
+      "transform": null,
+      "aggregate": "none",
+      "label": null,
+      "parsePattern": null,
+      "parseTemplate": null,
+      "sensorColumns": null,
+      "overrides": []
+    },
+    {
+      "metricKey": "cpu",
+      "symbol": "resCpuUsage",
+      "symbolB": null,
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "mibStdKey": null,
+      "type": "scalar",
+      "transform": null,
+      "aggregate": "none",
+      "label": null,
+      "parsePattern": null,
+      "parseTemplate": null,
+      "sensorColumns": null,
+      "overrides": []
+    },
+    {
+      "metricKey": "memory",
+      "symbol": "resMemUsage",
+      "symbolB": null,
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "mibStdKey": null,
+      "type": "scalar",
+      "transform": null,
+      "aggregate": "none",
+      "label": null,
+      "parsePattern": null,
+      "parseTemplate": null,
+      "sensorColumns": null,
+      "overrides": []
+    }
+  ],
+  "widgets": [
+    {
+      "key": "w1",
+      "name": "HA Node Health",
+      "symbol": "haCurState",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "scalar",
+      "widgetType": "state",
+      "transform": null,
+      "displayOptions": {},
+      "order": 0,
+      "modelPattern": null,
+      "stateMap": {
+        "mode": "notEquals",
+        "values": [
+          "3"
+        ],
+        "trueLabel": "Fault",
+        "falseLabel": "Up",
+        "trueIsProblem": true
+      },
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w2",
+      "name": "HA Role",
+      "symbol": "sysHighAvailabilityMode",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "scalar",
+      "widgetType": "state",
+      "transform": null,
+      "displayOptions": {},
+      "order": 1,
+      "modelPattern": null,
+      "stateMap": {
+        "mode": "equals",
+        "values": [
+          "1"
+        ],
+        "trueLabel": "Primary",
+        "falseLabel": "Not primary",
+        "trueIsProblem": false
+      },
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w3",
+      "name": "HA Peer",
+      "symbol": "haPeerState",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "scalar",
+      "widgetType": "state",
+      "transform": null,
+      "displayOptions": {},
+      "order": 2,
+      "modelPattern": null,
+      "stateMap": {
+        "mode": "equals",
+        "values": [
+          "3"
+        ],
+        "trueLabel": "Peer unknown",
+        "falseLabel": "Peer seen",
+        "trueIsProblem": true
+      },
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w4",
+      "name": "HA Config Sync",
+      "symbol": "haErrSyncFailure",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "scalar",
+      "widgetType": "state",
+      "transform": null,
+      "displayOptions": {},
+      "order": 3,
+      "modelPattern": null,
+      "stateMap": {
+        "mode": "nonzero",
+        "trueLabel": "Sync failed",
+        "falseLabel": "In sync",
+        "trueIsProblem": true
+      },
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w5",
+      "name": "Virtual Server State",
+      "symbol": "vsvrState",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "state",
+      "transform": null,
+      "displayOptions": {},
+      "order": 4,
+      "modelPattern": null,
+      "stateMap": {
+        "mode": "notEquals",
+        "values": [
+          "7",
+          "4"
+        ],
+        "trueLabel": "Not up",
+        "falseLabel": "Up",
+        "trueIsProblem": true
+      },
+      "labelSymbol": "vsvrFullName",
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w6",
+      "name": "Virtual Server Health %",
+      "symbol": "vsvrHealth",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "table",
+      "transform": null,
+      "displayOptions": {},
+      "order": 5,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w7",
+      "name": "Certificate Expiry",
+      "symbol": "sslDaysToExpire",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "state",
+      "transform": null,
+      "displayOptions": {},
+      "order": 6,
+      "modelPattern": null,
+      "stateMap": {
+        "mode": "lte",
+        "values": [
+          "30"
+        ],
+        "trueLabel": "Expiring",
+        "falseLabel": "OK",
+        "trueIsProblem": true
+      },
+      "labelSymbol": "sslCertKeyName",
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w8",
+      "name": "Disk Space",
+      "symbol": "sysHealthDiskPerusage",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "state",
+      "transform": null,
+      "displayOptions": {},
+      "order": 7,
+      "modelPattern": null,
+      "stateMap": {
+        "mode": "gte",
+        "values": [
+          "90"
+        ],
+        "trueLabel": "Nearly full",
+        "falseLabel": "OK",
+        "trueIsProblem": true
+      },
+      "labelSymbol": "sysHealthDiskName",
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w9",
+      "name": "Disk Used %",
+      "symbol": "sysHealthDiskPerusage",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "table",
+      "transform": null,
+      "displayOptions": {},
+      "order": 8,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w10",
+      "name": "CPU per Core %",
+      "symbol": "nsCPUusage",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "table",
+      "transform": null,
+      "displayOptions": {},
+      "order": 9,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w11",
+      "name": "Client Connections",
+      "symbol": "tcpCurClientConn",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "scalar",
+      "widgetType": "line",
+      "transform": null,
+      "displayOptions": {
+        "unit": "conns"
+      },
+      "order": 10,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w12",
+      "name": "Server Connections",
+      "symbol": "tcpCurServerConn",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "scalar",
+      "widgetType": "line",
+      "transform": null,
+      "displayOptions": {
+        "unit": "conns"
+      },
+      "order": 11,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w13",
+      "name": "SSL Sessions",
+      "symbol": "sslCurSessions",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "scalar",
+      "widgetType": "line",
+      "transform": null,
+      "displayOptions": {
+        "unit": "sessions"
+      },
+      "order": 12,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w14",
+      "name": "Virtual Server Client Connections",
+      "symbol": "vsvrCurClntConnections",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "table",
+      "transform": null,
+      "displayOptions": {},
+      "order": 13,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w15",
+      "name": "Virtual Server Requests /s",
+      "symbol": "vsvrRequestRate",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "table",
+      "transform": null,
+      "displayOptions": {},
+      "order": 14,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w16",
+      "name": "Virtual Server Bytes In /s",
+      "symbol": "vsvrRxBytesRate",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "table",
+      "transform": null,
+      "displayOptions": {},
+      "order": 15,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w17",
+      "name": "Virtual Server Bytes Out /s",
+      "symbol": "vsvrTxBytesRate",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "table",
+      "transform": null,
+      "displayOptions": {},
+      "order": 16,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    },
+    {
+      "key": "w18",
+      "name": "Virtual Servers",
+      "symbol": "vsvrFullName",
+      "mib": {
+        "moduleName": "NS-ROOT-MIB",
+        "manufacturer": "Citrix",
+        "model": null
+      },
+      "type": "table",
+      "widgetType": "entityTable",
+      "transform": null,
+      "displayOptions": {
+        "entityTable": {
+          "stateSymbol": "vsvrState",
+          "healthyValues": [
+            "7"
+          ],
+          "idleValues": [
+            "4"
+          ],
+          "stateLabels": {
+            "ok": "Up",
+            "idle": "Out of service",
+            "problem": "Not up"
+          },
+          "addressSymbol": "vsvrIpAddress",
+          "portSymbol": "vsvrPort",
+          "columns": [
+            {
+              "slot": 1,
+              "label": "Health",
+              "symbol": "vsvrHealth",
+              "reading": "raw",
+              "unit": "%",
+              "chart": null,
+              "scale": 1,
+              "warning": {
+                "op": "below",
+                "value": 75
+              },
+              "critical": {
+                "op": "below",
+                "value": 25
+              },
+              "inList": true
+            },
+            {
+              "slot": 2,
+              "label": "Clients",
+              "symbol": "vsvrCurClntConnections",
+              "reading": "raw",
+              "unit": "",
+              "chart": "Connections",
+              "scale": 1,
+              "warning": null,
+              "critical": null,
+              "inList": true
+            },
+            {
+              "slot": 3,
+              "label": "Servers",
+              "symbol": "vsvrCurSrvrConnections",
+              "reading": "raw",
+              "unit": "",
+              "chart": "Connections",
+              "scale": 1,
+              "warning": null,
+              "critical": null,
+              "inList": false
+            },
+            {
+              "slot": 4,
+              "label": "Req/s",
+              "symbol": "vsvrTotalRequests",
+              "reading": "rate",
+              "unit": "/s",
+              "chart": "Requests",
+              "scale": 1,
+              "warning": null,
+              "critical": null,
+              "inList": true
+            },
+            {
+              "slot": 5,
+              "label": "In",
+              "symbol": "vsvrTotalRequestBytes",
+              "reading": "rate",
+              "unit": "b/s",
+              "chart": "Traffic",
+              "scale": 8,
+              "warning": null,
+              "critical": null,
+              "inList": true
+            },
+            {
+              "slot": 6,
+              "label": "Out",
+              "symbol": "vsvrTotalResponseBytes",
+              "reading": "rate",
+              "unit": "b/s",
+              "chart": "Traffic",
+              "scale": 8,
+              "warning": null,
+              "critical": null,
+              "inList": true
+            },
+            {
+              "slot": 7,
+              "label": "Services up",
+              "symbol": "vsvrCurServicesUp",
+              "reading": "raw",
+              "unit": "",
+              "chart": null,
+              "scale": 1,
+              "warning": null,
+              "critical": null,
+              "inList": false
+            }
+          ],
+          "sparkChart": "Traffic",
+          "maxRows": 200
+        }
+      },
+      "order": 17,
+      "modelPattern": null,
+      "stateMap": null,
+      "labelSymbol": null,
+      "httpCheck": null,
+      "credential": null
+    }
+  ],
+  "layout": null,
+  "_toolbox": {
+    "status": "untested",
+    "testedOn": null,
+    "date": "2026-12-02",
+    "note": "Written from NS-ROOT-MIB (LAST-UPDATED 2023-05-12) alone; never walked against an appliance. CPU = resCpuUsage and memory = resMemUsage, both already percentages. Model = sysHardwareVersionDesc and serial = sysHardwareSerialNumber, adopted only while the asset's own fields are empty. No Storage row: a profile storage row is a pair of scalar GETs and NetScaler's disks are a name-indexed table (nsSysHealthDiskTable, sizes in MB), so disk space is the Disk Space state probe (alarm at 90 % used, one row per disk: disk0 = /flash, disk1 = /var) and the Disk Used % table; hrStorageTable still fills the Storage tab if the appliance answers it. No Hardware Sensors row: a VPX has no hardware sensors; an MPX/SDX could map nsSysHealthTable (sysHealthCounterValue + sysHealthCounterName), untried. HA widgets (w1-w4) are for HA nodes only: leave them OFF on a standalone appliance, where haCurStatus is no(0) and the HA statistics are invalid. HA Node Health alarms on any haCurState but up(3). HA Role is informational (Primary = sysHighAvailabilityMode 1); alert on it per node if a failover should page. HA Peer alarms when haPeerState reads unknown(3). HA Config Sync alarms while haErrSyncFailure (failures since the last transition) is non-zero. Virtual Server State treats up(7) and outOfService(4, an operator-disabled virtual server) as fine and everything else as Not up; rows are named by vsvrFullName. Certificate Expiry alarms at 30 days or fewer, one row per certificate-key pair; the built-in and expired vendor certificates on an appliance will alarm until removed or the probe is narrowed. State probes read at most 500 rows. Traffic widgets (w11-w17): system-wide client connections, server connections and SSL sessions as line charts; per-virtual-server client connections, requests/s, bytes in/s and bytes out/s as tables. A table widget shows the latest reading per row with no history, and its rows are named by the table index (the encoded virtual server name), not by vsvrFullName; the three rate columns are OCTET STRINGs in the MIB, so whether they chart as numbers is untested. Virtual Servers (w18) is a table with history (Polaris from 2026-12, business rule 202): one row per virtual server named by vsvrFullName, state from vsvrState (up(7) healthy, outOfService(4) idle), address and port from vsvrIpAddress / vsvrPort so a firewall VIP on that address is shown on the row, and seven value columns: vsvrHealth (warning at or below 75 %, critical at or below 25 %; a starting point, change to suit), client and server connections, requests per second and traffic in / out as rates computed from the Counter64 totals (vsvrTotalRequests, vsvrTotalRequestBytes, vsvrTotalResponseBytes; bytes × 8 = bits), and vsvrCurServicesUp. It supersedes the four per-virtual-server table widgets (w14-w17) and the Health table (w6), which can be left switched off; keep the Virtual Server State probe (w5) until an automation on a row's state exists. A virtual server with no IPv4 address (vsvrIpAddress 0.0.0.0) simply matches no VIP."
+  }
+}

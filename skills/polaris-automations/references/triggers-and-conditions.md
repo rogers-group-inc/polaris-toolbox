@@ -49,6 +49,8 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 | `customWidgetValue` | the widget's | `widgetId` |
 | `customWidgetLevel` | 0 normal / 1 warning / 2 critical | `widgetId` (optional) |
 | `customStateValue` | 0/1 | `stateProbeId`, `stateRowPattern` |
+| `entityRowState` | 0 healthy or idle / 1 problem | `entityWidgetId`, `entityRowPattern` (both optional) |
+| `entityRowLevel` | 0 normal / 1 warning / 2 critical | `entityWidgetId`, `entityRowPattern` (both optional) |
 | `pathOk` / `pathLatencyMs` / `pathFailurePct` / `pathHttpStatus` / `pathHopCount` / `pathTlsDaysLeft` | 0/1 / ms / % / — / hops / days | `checkId` |
 
 - **0/1 metrics** (`hwSensorAlarm`, `customStateValue`, `pathOk`) take `==` / `!=` against
@@ -101,7 +103,13 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
   critical, and NO `widgetId` covers every widget that sets levels, each at its own — the one
   automation per device class that replaces a threshold automation per widget. A widget
   without levels is never read. The alert reads "<widget> is in critical state", and its
-  email leads with `{chart.widget}`. **`path*`**
+  email leads with `{chart.widget}`. **`entityRowState`** / **`entityRowLevel`** (business
+  rule 202) read one value per row of a *table with history* widget (`widgetType:
+  "entityTable"`), so each row holds its own alert: `entityRowState == 1` is a row in a
+  problem state (an idle row reads 0, an unreadable state reads nothing), `entityRowLevel
+  >= 1` a row with a value past its column's level. `entityWidgetId` is an id from
+  `/schema` → `entityTables` and is NOT `widgetId`; `entityRowPattern` matches the row's
+  name. Neither has a chart token yet. **`path*`**
   take `checkId` (from `/schema` → `pathChecks`). Blank means every check, one alert each.
 
 ### Packet loss (`probeLossPct`)
