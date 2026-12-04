@@ -104,6 +104,11 @@ keeps its history). Everything else is under `displayOptions.entityTable`:
   in a library profile.
 - **`addressSymbol`** (optional) is the row's own IP address. A firewall VIP that maps to it is
   shown on the row. `portSymbol` is shown beside it.
+- **`addressRows`** (optional, needs `addressSymbol`): `"all"` (default), `"with"` or
+  `"without"`. Keeps only the rows that have an address, or only those that have none (empty,
+  `0.0.0.0` or `::`). It splits one table between two widgets when nothing else tells two
+  kinds of row apart: a NetScaler's GSLB virtual servers sit in `vserverTable` with no address
+  or port. The filter runs before `maxRows`.
 - **`columns`**: at most 8. `reading: "raw"` stores the value; `"rate"` stores the change per
   second between two polls, for a counter. Prefer a Counter64 total with `"rate"` over a vendor's
   pre-computed rate column, which is often an OCTET STRING. `scale` multiplies the stored value
