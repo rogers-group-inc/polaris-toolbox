@@ -46,7 +46,7 @@ operator to), never from memory. For complete real files, see
 - **`mib` / `mibs`** name modules by `moduleName` + the manufacturer (and model) they are
   uploaded under. Import finds a module under the target profile's manufacturer, then the
   file's, then a generic upload.
-- **`widgets`** each need a unique `key` (any short id, e.g. `w1`) — `layout` refers to
+- **`widgets`** each need a unique `key` (any short id, e.g. `w1`) — `layout` refers to `layout.tables` (optional) lists widgets shown as table COLUMNS on the asset's Manufacturer tab instead of as cards: `[{ "id": "tbl-1", "name": "Service groups", "entity": null, "widgets": [{ "key": "w3", "label": "Members" }] }]`. `entity` is the `key` of a table-with-history widget to add the columns to (then `name` is `""`), or `null` for a table of the listed widgets alone. Only widgets with `type: "table"` and `widgetType` `table` or `state` qualify; at most 8 per table, one table per widget, 24 tables. A layout with tables and no cards arranged is `{ "version": 1, "columns": [], "tables": [...] }`.
   widgets by key. A widget's credential is `{ "name": "…" }`, never an id.
 - No `id` anywhere, no `exportedAt` needed, no secrets, no per-device widget switches.
 
@@ -115,7 +115,7 @@ until the module is back. (Before Polaris commit 538b4faec the refusal read "MIB
 - Every configured row's **MIB** cell names the module it resolved from; the header says
   **READY**. An unresolved row names what to upload.
 - Open one asset of the vendor: its **System** tab (CPU & memory, Hardware Sensors, Storage)
-  fills within about a minute plus one poll; its **Custom MIB** tab shows switched-on widgets
+  fills within about a minute plus one poll; its **Manufacturer** tab shows switched-on widgets
   after the next hardware-sensor interval.
 - The asset's **SNMP Walk** tab, with the uploaded MIB chosen, shows the raw answer to any
   symbol — the fastest way to tell "no such object on this device" from "wrong symbol".
