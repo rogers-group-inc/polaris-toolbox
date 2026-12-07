@@ -23,7 +23,7 @@ _Gate: maintenanceManagement:write_
 Create a schedule; `201` with `{ schedule }`. Body:
 
 - `name` (required, ≤200), `enabled?` (default `true`).
-- **Assets:** `criteria?` (an asset filter — hostname, IP / subnet, model, manufacturer, OS, asset type, integration, behind-FortiGate; not status) and / or `assetIds?` (≤500). Only monitored assets enter. `suppressChildren?` (default `true`) marks devices behind an asset in maintenance as down for dependency suppression.
+- **Assets:** `criteria?` (an asset filter — hostname, IP / subnet, model, manufacturer, OS, asset type, integration, source, behind-FortiGate; not status — `source` is exact-only and its values are discovery source kinds such as `unraid-container`) and / or `assetIds?` (≤500). Only monitored assets enter. `suppressChildren?` (default `true`) marks devices behind an asset in maintenance as down for dependency suppression.
 - **Path checks:** `pathCheckIds` (≤500), instead of the two above. `400` on a body carrying both, or naming a check that does not exist.
 - `schedule`: a one-time window `{ "version": 1, "kind": "oneshot", "startAt", "endAt" }` — or `"startNow": true` in place of `startAt` to start at the server's own *now* — or a recurrence `{ "version": 1, "kind": "recurring", "freq": "daily" | "weekly" | "monthly" | "yearly", … }` with `daysOfWeek` (weekly, 0 = Sunday), `dayOfMonth` (monthly) or `month` + `day` (yearly), and `hours: [{ startTime, endTime }]` (`"HH:MM"`; an end at or before the start runs past midnight; omitted = all day), plus optional `activeFrom` / `activeUntil` dates.
 
