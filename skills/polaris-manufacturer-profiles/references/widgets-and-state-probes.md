@@ -61,7 +61,7 @@ A `gauge` / `line` / `value` widget on a table column reads the column's **first
 | `gauge` | `scalar` | walk the symbol, take the first numeric value, apply `transform` → one number. A dial, with `displayOptions` `min`, `max`, `unit`, `format`, `warningAt`, `criticalAt`, `warningWhen`. |
 | `line` | `scalar` | same reading, charted over time. `unit`, `format`, `warningAt`, `criticalAt`, `warningWhen`. |
 | `value` | `scalar` | the same reading shown as the latest number alone. `unit`, `format`, `warningAt`, `criticalAt`, `warningWhen`. |
-| `table` | `table` | walk the subtree → `[{index, value}]` per row (numeric where possible). No display options. Point it at one **column**. |
+| `table` | `table` | walk the subtree → `[{index, value}]` per row (numeric where possible). No display options. Point it at one **column**. The card shows each row's index as the table's INDEX objects, one column each, decoded from the widget's MIB (a VSAN and two WWNs, an ifIndex, a name; Polaris rule 210, from 2026-12-07) — so pick the MIB that defines the column's table. If the MIBs cannot describe the index, the card falls back to the raw index. |
 | `state` | `scalar` or `table` | each reading mapped through `stateMap` to 0/1 and stored as a state sample, which **is alertable per row** in Automations ("…is Alarm"). |
 | `http` | n/a | an HTTP(S) request and its verdict. No symbol, no MIB. |
 | `entityTable` | `table` | a **table with history** (Polaris from 2026-12, business rule 202): every row of a table is kept over time, listed under the cards of the asset's Manufacturer tab, each row with a page of charts. See below. |
