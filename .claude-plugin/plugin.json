@@ -1,11 +1,11 @@
 {
   "name": "polaris-toolbox",
   "displayName": "Polaris toolbox",
-  "version": "1.1.60",
+  "version": "1.1.61",
   "description": "Everything for working WITH a Polaris install (monitoring and asset management): polaris-api — the client guide to /api/v1, generated from the in-app developer page (tokens, errors, assets, IPAM, quarantine, path checks, automations, the MIB Database, manufacturer profiles, events); polaris-manufacturer-profiles — builds per-vendor SNMP profiles from a vendor's MIBs (metric rows, sensor tables, overrides, widgets, state probes) as importable profile files, with tested profiles; polaris-automations — configures alert rules and explains why one did or did not fire; polaris-automation-scripts — writes pasteable scripts for automation script actions. Ships Python scripts that apply and export profiles and automations over the API.",
   "author": {
     "name": "Rogers Group — David Moore"
   },
   "license": "AGPL-3.0-only",
-  "sourceApiHtmlSha256": "f21693e23d8a404f205ca65126a55de4c1d538237c4f63e3bb37c6a17a2af219"
+  "sourceApiHtmlSha256": "57b4ae44d3aac8862a5993f8b27e077dbb9fe140a1b7571e541dfadbca4d5ddb"
 }
