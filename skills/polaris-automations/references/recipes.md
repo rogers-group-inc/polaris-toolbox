@@ -183,6 +183,13 @@ It announces the recovery.
   "detailsMatch": { "direction": "escalated" } }` with a reset on `capacity.severity_recovered`.
   Capacity events name no device, so its scope must stay unconstrained (`{}` or `allAssets`). A filtered
   event rule never fires on an event with no asset (rule 46).
+- **New-device variant (rule 212):** `"trigger": { "type": "event", "actionPattern": "auth.device.new",
+  "resourceType": "user", "detailsMatch": { "firstDeviceForAccount": "false" } }` with
+  `"reset": { "mode": "timed", "afterSec": 86400 }` (there is no counterpart event). Fires when an
+  account signs in from a browser Polaris has not seen; the `firstDeviceForAccount` row skips an
+  account's very first sign-in. Add `"username": "<user>"` to `detailsMatch` to watch one account.
+  The subject is a user, so the scope must stay unconstrained. The wizard's **Start from a common
+  event → User signs in from a new device** fills the same trigger.
 
 ## 9. Composite AND: CPU and memory both high
 
