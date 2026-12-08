@@ -102,8 +102,14 @@ keeps its history). Everything else is under `displayOptions.entityTable`:
   HTTP-to-HTTPS redirect virtual server (no bound services, DOWN on purpose). Row names are
   the operator's own convention, so ASK how such rows are named; never ship a guessed pattern
   in a library profile.
-- **`addressSymbol`** (optional) is the row's own IP address. A firewall VIP that maps to it is
-  shown on the row. `portSymbol` is shown beside it.
+- **`addressSymbol`** (optional) is the row's own IP address. `portSymbol` is shown beside it.
+- **`lookups`** (optional, needs `addressSymbol`; Polaris from 2026-12-08, business rule 202(a)):
+  `{ "dns": true, "firewallVip": true, "ipam": true, "owningAsset": false }`. What Polaris looks
+  up about the row's address, each a column under "Looked up by Polaris": reverse DNS name, the
+  firewall VIP or virtual server that publishes it (matched on address and port), the IP
+  management network, another asset with the address. All false by default; only `true` ticks.
+  An unknown key, a non-boolean, or a tick without `addressSymbol` is refused on save. A library
+  profile may tick them; the operator can untick each on the widget.
 - **`addressRows`** (optional, needs `addressSymbol`): `"all"` (default), `"with"` or
   `"without"`. Keeps only the rows that have an address, or only those that have none (empty,
   `0.0.0.0` or `::`). It splits one table between two widgets when nothing else tells two
