@@ -49,6 +49,12 @@ _Gate: subnets:write_
 
 Allocate a whole site plan in one transaction: `{ blockId, prefix, entries: [{ name, prefixLength, vlan?, skip? }], tags?, anchorPrefix? }` → `{ created, anchorCidr, effectiveAnchorPrefix }`. All-or-nothing. Dry-run first via POST `/subnets/bulk-allocate/preview`, which answers `{ fits, assignments, error, ... }` with problems reported in `error` (HTTP 200) rather than a 4xx.
 
+### POST /subnets/import
+
+_Gate: subnets:write (+ reservations:write for addresses)_
+
+Import networks, each with an optional list of IP assignments, from one file: `multipart/form-data`, field `file`, a CSV or .xlsx of at most 8 MB. One row per network and/or per address; columns are matched by header — `Network` (CIDR, required), `Name`, `VLAN`, `Description`, `Tags` (separated by `;`), and for an assignment `IP Address`, `Hostname`, `MAC Address`, `Owner`, `Project`, `Notes`. Rows sharing a Network are one network. `?dryRun=true` returns the plan — `{ networks: [{ row, cidr, name, action: "create" | "existing" | "error", block, errors, warnings, assignments: [{ row, ip, hostname, action, push, errors }] }], rowErrors, ignoredColumns, summary, canAssign }` — and creates nothing. Without it every `create` row is created (a network that already exists takes its addresses and is otherwise unchanged) → `201 { networksCreated, assignmentsCreated, failures: [{ row, cidr, ip?, message }], summary }`. `403` when the file lists addresses and the caller lacks `reservations:write`; `400` for a file with no Network column or more than 1,000 networks / 10,000 assignments.
+
 ### PUT /subnets/:id
 
 _Gate: subnets:write (own rows) / fullwrite_
