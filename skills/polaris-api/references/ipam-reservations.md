@@ -2,7 +2,7 @@
 
 _Generated from Polaris `public/api.html` (section `ipam-reservations`). Do not edit by hand — re-run `scripts/import-api-html.mjs`._
 
-Single-IP (or full-subnet) entries. Reads: `reservations:read`; writes: `reservations:write`, ownership-scoped like networks (tokens need `fullwrite` to edit/delete/retry). Every reservation carries a `sourceType` — `manual` for API/UI-created rows, discovery types (`dhcp_lease`, `dhcp_reservation`, `vip`, `interface_ip`, `dns_resolved`, `observed`, …) for rows Polaris observed. `observed` is an IPv6 address a FortiGate saw a client using without assigning it (SLAAC or static); it carries an `expiresAt` a day past its last sighting. An IPv6 `ipAddress` is stored in its compressed lower-case form, and is never pushed to a FortiGate.
+Single-IP (or full-subnet) entries. Reads: `reservations:read`; writes: `reservations:write`, ownership-scoped like networks (tokens need `fullwrite` to edit/delete/retry). Every reservation carries a `sourceType` — `manual` for API/UI-created rows, discovery types (`dhcp_lease`, `dhcp_reservation`, `vip`, `interface_ip`, `dns_resolved`, `observed`, `virtual_server`, …) for rows Polaris observed. `virtual_server` is a load balancer's virtual server address, reserved by a table widget that ticks Reserve addresses; like `vip` and `interface_ip` it cannot be edited, deleted or released through the API (409). `observed` is an IPv6 address a FortiGate saw a client using without assigning it (SLAAC or static); it carries an `expiresAt` a day past its last sighting. An IPv6 `ipAddress` is stored in its compressed lower-case form, and is never pushed to a FortiGate.
 
 ### GET /reservations
 

@@ -110,6 +110,13 @@ keeps its history). Everything else is under `displayOptions.entityTable`:
   management network, another asset with the address. All false by default; only `true` ticks.
   An unknown key, a non-boolean, or a tick without `addressSymbol` is refused on save. A library
   profile may tick them; the operator can untick each on the widget.
+- **`reserveAddresses`** (optional, needs `addressSymbol`; Polaris from 2026-12-08, business rule
+  218): `true` puts each row's address into IP management as a **Virtual server** reservation
+  (named after the stored DNS name, else the row name; an HA pair shares one). An address
+  another reservation holds raises an "address in use" card instead. A row the table stops
+  reporting is released; unticking releases them all. False by default; a non-boolean or a tick
+  without `addressSymbol` is refused on save. It writes to the operator's IP management, so a
+  library profile should leave it false and say the operator may tick it.
 - **`addressRows`** (optional, needs `addressSymbol`): `"all"` (default), `"with"` or
   `"without"`. Keeps only the rows that have an address, or only those that have none (empty,
   `0.0.0.0` or `::`). It splits one table between two widgets when nothing else tells two
