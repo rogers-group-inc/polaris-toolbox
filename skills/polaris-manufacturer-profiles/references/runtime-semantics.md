@@ -14,7 +14,7 @@ This file decides what *collects*.
    pins that once did are retired (Polaris business rule 173) — set the asset's Manufacturer.
 3. Otherwise none, and every stream uses the standard MIBs.
 
-The same answer is used everywhere: the metric rows, the custom widgets, the Manufacturer tab
+The same answer is used everywhere: the metric rows, the custom widgets, the Manufacturer Profile tab
 and the widget's per-device switch. A profile's symbols resolve first at the asset's own
 scope (MIBs uploaded under the asset's manufacturer and model, so a device-specific upload
 wins), then at the profile's manufacturer — which is also where the profile page checks

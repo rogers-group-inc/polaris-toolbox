@@ -2,7 +2,7 @@
 
 Widgets are how a profile carries what the five metric rows can't: battery runtime, PSU
 state, fan tables, client counts, alarm bits, an HTTP health endpoint. They render on the
-asset's **Manufacturer** tab and are collected on their own cadence, at the device's
+asset's **Manufacturer Profile** tab and are collected on their own cadence, at the device's
 hardware-sensor interval (Polaris rule 130).
 
 ## When a widget is collected
@@ -16,7 +16,7 @@ All of these must hold, or the widget is silently skipped:
   to keep a widget off a manufacturer's other products.
 - **The widget is switched ON for that device.** A new widget starts OFF everywhere. It is
   switched on per device from the "enable on these devices" list Polaris opens when it is
-  saved, its **Devices…** button, the switch on each card of the asset's Manufacturer tab, or
+  saved, its **Devices…** button, the switch on each card of the asset's Manufacturer Profile tab, or
   `PUT /server-settings/manufacturer-profiles/:id/widgets/:widgetId/assets` with
   `{ "enable": [assetId…] }` (needs `assets:write` too). Say so in every deliverable: a
   widget nobody switched on never collects.
@@ -64,7 +64,7 @@ A `gauge` / `line` / `value` widget on a table column reads the column's **first
 | `table` | `table` | walk the subtree → `[{index, value}]` per row (numeric where possible). No display options. Point it at one **column**. The card shows each row's index as the table's INDEX objects, one column each, decoded from the widget's MIB (a VSAN and two WWNs, an ifIndex, a name; Polaris rule 210, from 2026-12-07) — so pick the MIB that defines the column's table. If the MIBs cannot describe the index, the card falls back to the raw index. |
 | `state` | `scalar` or `table` | each reading mapped through `stateMap` to 0/1 and stored as a state sample, which **is alertable per row** in Automations ("…is Alarm"). |
 | `http` | n/a | an HTTP(S) request and its verdict. No symbol, no MIB. |
-| `entityTable` | `table` | a **table with history** (Polaris from 2026-12, business rule 202): every row of a table is kept over time, listed under the cards of the asset's Manufacturer tab, each row with a page of charts. See below. |
+| `entityTable` | `table` | a **table with history** (Polaris from 2026-12, business rule 202): every row of a table is kept over time, listed under the cards of the asset's Manufacturer Profile tab, each row with a page of charts. See below. |
 
 ## A table with history (`entityTable`)
 
@@ -144,7 +144,7 @@ rule 181): the card turns amber at warning and red at critical, and ONE automati
 `customWidgetLevel` metric (no widget picked) alerts on every widget that sets them, each at
 its own levels — so put the per-model thresholds here, on the profile, rather than in one
 automation per widget. `warningWhen: "below"` flips both to the low side (battery, runtime);
-`criticalAt` must lie beyond `warningAt` on that side. A profile's card layout on the Manufacturer tab (`layout` in the
+`criticalAt` must lie beyond `warningAt` on that side. A profile's card layout on the Manufacturer Profile tab (`layout` in the
 export) is optional.
 
 A widget's `mibId` must name an **uploaded** MIB, even when the symbol comes from a bundled
