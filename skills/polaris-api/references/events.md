@@ -15,6 +15,7 @@ _Gate: events:read_
 - `resourceId` exact match; `since` / `until` timestamps (floored by the retention window).
 - `assetId` — every event *about* one asset, whatever it is filed under: the asset's own `resourceType=asset` rows plus its alerts' `notification.*` rows (fired, escalated, cleared). Every returned event carries an `assetId` field (`null` when it is about no single asset) and an `assetName` — that asset's current hostname, else its IP, `null` when the asset no longer exists. `device` filters on that name (hostname or IP); its `empty` / `is_not_empty` mean about no asset / about one.
 - `sortBy` ∈ `timestamp, level, action, resourceType, resourceName, actor, message` + `sortDir`; default newest first. Sorting by `level` orders by severity, not alphabetically.
+- `mine=1` — only events about a device, or filed on a network, that carries one of the signed-in account's tags; the response adds `mine` and `callerHasTags`. A bearer token carries no tags, so it reads nothing this way.
 
 ```bash
 curl -H "Authorization: Bearer $POLARIS_TOKEN" \
