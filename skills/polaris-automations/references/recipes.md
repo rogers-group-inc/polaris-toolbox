@@ -326,7 +326,15 @@ expires later than the last one it saw. Needs Polaris rule 85(c).
   CPU & memory polls, so 10 is about ten minutes at a 60-second interval. Narrow to one band
   with `"dimensionFilter": { "radioBand": "2.4GHz" }`.
 - Readings exist only for FortiAPs whose CPU & memory stream is polled over REST API (through
-  the controlling FortiGate or FortiManager). An SNMP-polled AP never fires. No chart token yet.
+  the controlling FortiGate or FortiManager). An SNMP-polled AP never fires.
+- The email draws the radio's last hour: `{chart.radioUtil}` (utilization, with this rule's
+  threshold and each severity band dashed) and `{chart.radioClients}` (connected clients).
+  Both are in the default email, `{chart.trigger}` resolves to the utilization chart, and on
+  this alert they replace the CPU, memory, response-time and packet-loss charts (rule 204(a)).
+- A more specific automation (e.g. scoped to one AP model) carves this one out on the models
+  it covers (rule 18), and the radio's utilization graph then draws only that model's
+  thresholds. A `radioBand`-filtered rule is its own trigger signature, so this unfiltered
+  one never carves it out.
 
 ## Add-ons for any recipe
 
