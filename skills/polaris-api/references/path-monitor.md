@@ -112,7 +112,7 @@ The newest traceroutes the server ran for the check, newest first (`limit=` 1–
 
 _Gate: assets:read_
 
-`{ checks: [...] }` — the checks this host runs, each with its definition, `latest` (the result fields listed under `/results`) and `latestSample` (the newest run in full, including `bodyMatched, bodySha256, bodyBytes, bodyExcerpt, tlsNotAfter, tlsIssuer`). Empty when the host runs none.
+`{ checks: [...] }` — the checks this host runs, each with its definition, `latest` (the result fields listed under `/results`) and `latestSample` (the newest run in full, including `bodyMatched, bodySha256, bodyBytes, bodyExcerpt, tlsNotBefore, tlsNotAfter, tlsIssuer`). Empty when the host runs none.
 
 ### GET /assets/:id/path-check-history?checkId=
 
