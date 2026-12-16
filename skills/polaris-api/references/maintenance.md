@@ -8,7 +8,13 @@ A maintenance schedule pauses either **assets** or **path checks** — never bot
 
 _Gate: maintenanceManagement:read_
 
-`{ schedules: [...] }`, newest first. `?target=assets` or `?target=pathChecks` lists only that kind (`400` on any other value). A schedule is `{ id, name, enabled, criteria, assetIds, pathCheckIds, schedule, suppressChildren, createdBy, createdAt, updatedAt }`.
+`{ schedules: [...] }`, newest first. `?target=assets` or `?target=pathChecks` lists only that kind (`400` on any other value). A schedule is `{ id, name, enabled, assetCondition, criteria, assetIds, pathCheckIds, schedule, suppressChildren, createdBy, createdAt, updatedAt }`, plus `assetConditionEffective` (the device filter as a condition tree — `assetCondition`, or the conversion of a legacy `criteria`) and `assetFilterUnconvertible` (the legacy fields that cannot be shown as a tree; empty almost always).
+
+### GET /maintenance-schedules/filter-schema
+
+_Gate: maintenanceManagement:read_
+
+`{ scopeCondition, options }` — the fields and operators a device filter may use (the address book's and tag registry's device-filter vocabulary, without `status`) and the values each field's picker offers.
 
 ### GET /maintenance-schedules/server-time
 
@@ -23,11 +29,11 @@ _Gate: maintenanceManagement:write_
 Create a schedule; `201` with `{ schedule }`. Body:
 
 - `name` (required, ≤200), `enabled?` (default `true`).
-- **Assets:** `criteria?` (an asset filter — hostname, IP / subnet, model, manufacturer, OS, asset type, integration, source, behind-FortiGate; not status — `source` is exact-only and its values are discovery source kinds such as `unraid-container`) and / or `assetIds?` (≤500). Only monitored assets enter. `suppressChildren?` (default `true`) marks devices behind an asset in maintenance as down for dependency suppression.
+- **Assets:** `assetCondition?` (a device filter — the nested AND / OR condition tree an automation's `scope.condition` uses, `{ "op": "and" | "or" | "none" | "notAll", "children": [ { "field", "operator", "value" } | group ] }`, over the fields `filter-schema` lists; never `status`; `null` or an empty tree is no filter) and / or `assetIds?` (≤500). Only monitored assets enter. The older flat `criteria` filter is still accepted and is stored as a tree whenever it can be; `assetCondition` wins when both are sent. `suppressChildren?` (default `true`) marks devices behind an asset in maintenance as down for dependency suppression.
 - **Path checks:** `pathCheckIds` (≤500), instead of the two above. `400` on a body carrying both, or naming a check that does not exist.
 - `schedule`: a one-time window `{ "version": 1, "kind": "oneshot", "startAt", "endAt" }` — or `"startNow": true` in place of `startAt` to start at the server's own *now* — or a recurrence `{ "version": 1, "kind": "recurring", "freq": "daily" | "weekly" | "monthly" | "yearly", … }` with `daysOfWeek` (weekly, 0 = Sunday), `dayOfMonth` (monthly) or `month` + `day` (yearly), and `hours: [{ startTime, endTime }]` (`"HH:MM"`; an end at or before the start runs past midnight; omitted = all day), plus optional `activeFrom` / `activeUntil` dates.
 
-A one-time schedule naming a single asset or a single path check, with no criteria, removes itself once its window has ended.
+A one-time schedule naming a single asset or a single path check, with no device filter, removes itself once its window has ended.
 
 ```bash
 curl -X POST -H "Authorization: Bearer $POLARIS_TOKEN" -H "Content-Type: application/json" \
