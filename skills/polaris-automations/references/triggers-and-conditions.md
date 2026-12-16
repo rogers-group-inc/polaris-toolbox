@@ -128,7 +128,8 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 
 **Device-wide:** `monitorStatus`, `status`, `consecutiveFailures`, `dependencySuppressed`,
 `quarantined`, `fortilinkStatus`, `firmwareVsPrimary`, `telemetryFailedPolls`,
-`systemInfoFailedPolls`, `sensorFailedPolls`, `storageFailedPolls`, `tag`.
+`systemInfoFailedPolls`, `sensorFailedPolls`, `storageFailedPolls`, `tag`, `workloadState`,
+`containerUpdateAvailable`.
 **Per component:** `ifOperStatus`, `ifAdminStatus`, `ifIpAddress`, `poeStatus`,
 `ipsecStatus`, `sdwanRuleStatus`, `sdwanSelectedMember`, `sdwanMemberState`.
 
@@ -142,6 +143,8 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 | `firmwareVsPrimary` | `current` `older` `newer` | against the Repository's primary image (rule 87). The usual rule is `!= current` |
 | `telemetryFailedPolls` / `systemInfoFailedPolls` / `sensorFailedPolls` / `storageFailedPolls` | polls | how many polls IN A ROW of CPU & memory / interfaces / hardware sensors / storage have failed (rule 118(b)); `0` when healthy, reset by one success. Counted in polls so a threshold survives an interval change; the usual rule is `>= 3`, the four OR-ed together to cover every stream. The count IS the hold: write `{"operator": ">=", "value": N}` with no `forPolls` — a `forPolls` sent beside one is folded into each failed-polls condition's value and cleared on save (rule 118(b)), and the builder shows no operator / value on the row, only its Sustained for (polls) box. The alert email draws the stream's chart beside response time. A stream that is never polled gives no reading; storage counts only SNMP / SSH / WinRM storage polls. The minutes fields `telemetryFailingMinutes` / `systemInfoFailingMinutes` are retired and no longer validate |
 | `tag` | a tag name | `==` / `!=` only. The value is the bare tag name; a region keeps its `region:` prefix |
+| `workloadState` | `running` `stopped` `paused` `other` | a VM's or container's state as its Unraid / TrueNAS / Proxmox host last reported it (rule 223). Exited, shut off and crashed all read `stopped`. **No reading** for anything that is not a VM / container, so `{"allAssets": true}` + `!= running` names only workloads. Refreshed by the integration's **discovery run**, not a monitor poll: `forPolls` counts discovery runs, and the alert can lag one discovery interval. For "stopped answering now", use `monitorStatus == down` |
+| `containerUpdateAvailable` | `true` / `false` | the platform's own image-update check: the **Update Available** badge on the container's page (rule 223). The usual rule is `== true`; the default condition reset clears it once the container is updated. Unraid and TrueNAS only: a Proxmox LXC gives **no reading**. Discovery-refreshed, like `workloadState` |
 | `ifOperStatus` / `ifAdminStatus` | the port's status (e.g. `down`) | only **pinned** ports. `ifOperStatus` reads only admin-up ports |
 | `ifIpAddress` | an address string | `==` / `!=`. `!= 0.0.0.0` means "the port has an address" |
 | `poeStatus` | `disabled` `searching` `delivering` `fault` `test` `other-fault` | `== fault` covers **every** PoE port, pinned or not. Other forms are pinned-only. Ports with PoE disabled are skipped |

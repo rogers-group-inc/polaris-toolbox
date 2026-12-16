@@ -34,7 +34,7 @@ and name the gate that applied.
 | scope / device filters, the monitored gate, precedence and carve-out, maintenance, dependency suppression, down detection, the "why didn't it fire" checklist | [references/scope-and-coverage.md](references/scope-and-coverage.md) |
 | actions, recipients, channels, reset and `resetActions`, severity bands and `bandNotify`, escalation, repeat, quiet time | [references/actions-escalation-repeat.md](references/actions-escalation-repeat.md) |
 | what to hand the user: API sequence, wizard steps, preview, schema, permissions, testing | [references/delivery.md](references/delivery.md) |
-| worked rules: device down, CPU high, interface errors, interface down, sensor alarm, storage days-until-full, state probe, event pattern, composite AND | [references/recipes.md](references/recipes.md) |
+| worked rules: device down, CPU high, interface errors, interface down, sensor alarm, storage days-until-full, state probe, event pattern, composite AND, container update available, container / VM stopped | [references/recipes.md](references/recipes.md) |
 
 ## The twelve things that are always true
 

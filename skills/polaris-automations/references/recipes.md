@@ -336,6 +336,51 @@ expires later than the last one it saw. Needs Polaris rule 85(c).
   thresholds. A `radioBand`-filtered rule is its own trigger signature, so this unfiltered
   one never carves it out.
 
+## 15. Container image update available (Unraid / TrueNAS)
+
+```json
+{
+  "name": "Container update available",
+  "enabled": false,
+  "severity": "informational",
+  "trigger": { "type": "asset_state", "field": "containerUpdateAvailable", "operator": "==", "value": "true" },
+  "scope": { "condition": { "op": "and", "children": [ { "field": "assetType", "operator": "equals", "value": "container" } ] } },
+  "reset": { "mode": "auto" },
+  "actions": [ { "type": "notify", "channelId": "<email-channel-id>", "addresses": ["<recipient@example.com>"] } ]
+}
+```
+
+- One alert per container while the platform offers a newer image: the **Update Available**
+  badge on its asset page (rule 223). It clears on its own once the container is updated.
+- The reading is refreshed by the integration's discovery run (its Auto-Discovery Interval,
+  default 1 h on Unraid), so the alert arrives up to one interval after the platform notices.
+  No `forPolls`: the flag does not flicker, and a hold would only add whole discovery intervals.
+- Only **monitored** containers alert (rule 37). Turn on Auto-Monitor on the integration's
+  Monitoring → Containers subtab, or monitor the ones that matter. Proxmox LXCs give no reading.
+
+## 16. Container or VM stopped (Unraid / TrueNAS / Proxmox)
+
+```json
+{
+  "name": "Workload stopped",
+  "enabled": false,
+  "severity": "warning",
+  "trigger": { "type": "asset_state", "field": "workloadState", "operator": "==", "value": "stopped" },
+  "scope": { "allAssets": true },
+  "reset": { "mode": "auto" },
+  "actions": [ { "type": "notify", "channelId": "<email-channel-id>", "addresses": ["<recipient@example.com>"] } ]
+}
+```
+
+- `{"allAssets": true}` is safe here: anything that is not a VM or container gives **no
+  reading** (rule 223), so only workloads can fire. Exited, shut off and crashed all read `stopped`.
+- Discovery-refreshed, like recipe 15: up to one discovery interval late, and it stays open
+  through the outage (it does not hand off to asset-down). For "page me the moment it stops
+  answering", pair it with recipe 1 on containers.
+- A container that is meant to be stopped will alert. Tag those and add
+  `{ "field": "tag", "operator": "notHas", "value": "<tag>" }` (in a `condition` tree, with `"op": "and"`) to the scope, or narrow the scope
+  to the containers that matter.
+
 ## Add-ons for any recipe
 
 - **Never at night except critical:** `"quietTime": { "ignoreGlobal": true }` keeps a rule paging
