@@ -45,7 +45,7 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 | `ifInErrorRate` / `ifOutErrorRate` | errors/s | `ifNamePattern` |
 | `fcCrcErrorRate` / `fcLinkFailureRate` / `fcSyncLossRate` / `fcSignalLossRate` / `fcInvalidTxWordRate` | per **minute** | `ifNamePattern` (pinned fibre-channel ports only; a cleared counter gives no reading — rule 159a) |
 | `ifInBps` / `ifOutBps` | bps | `ifNamePattern` |
-| `sdwanLatencyMs` / `sdwanJitterMs` / `sdwanPacketLoss` | ms / ms / % | `healthCheck`, `link` (an avg / min / max / median gives a member NO reading while its time window holds a `down` sample, and a poll-count window restarts after one — rule 67(a); alert on a dead member with `sdwanMemberState`) |
+| `sdwanLatencyMs` / `sdwanJitterMs` / `sdwanPacketLoss` | ms / ms / % | `healthCheck`, `link` (an avg / min / max / median gives a member NO reading while its time window holds a `down` sample, and a poll-count window restarts after one — rule 67(a); alert on a dead member with `sdwanMemberState`, and on a member over the health check's OWN SLA targets with `sdwanSlaState`) |
 | `ipsecThroughputBps` | bps | `tunnelName` |
 | `customWidgetValue` | the widget's | `widgetId` |
 | `customWidgetLevel` | 0 normal / 1 warning / 2 critical | `widgetId` (optional) |
@@ -131,7 +131,7 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 `systemInfoFailedPolls`, `sensorFailedPolls`, `storageFailedPolls`, `tag`, `workloadState`,
 `containerUpdateAvailable`.
 **Per component:** `ifOperStatus`, `ifAdminStatus`, `ifIpAddress`, `poeStatus`,
-`ipsecStatus`, `sdwanRuleStatus`, `sdwanSelectedMember`, `sdwanMemberState`.
+`ipsecStatus`, `sdwanRuleStatus`, `sdwanSelectedMember`, `sdwanMemberState`, `sdwanSlaState`.
 
 | Field | Values | Notes |
 |---|---|---|
@@ -150,6 +150,7 @@ Path Monitor automations are stored as `asset_metric` (a `path*` metric) or `cha
 | `poeStatus` | `disabled` `searching` `delivering` `fault` `test` `other-fault` | `== fault` covers **every** PoE port, pinned or not. Other forms are pinned-only. Ports with PoE disabled are skipped |
 | `ipsecStatus` | the tunnel status | pinned tunnels only. Name one in `dimensionFilter.tunnelName` |
 | `sdwanMemberState` | `up` `down` | per health check × member. Overlays stay quiet while their underlay is over the line (rule 90) |
+| `sdwanSlaState` | `in-sla` `out-of-sla` `down` | per health check × member, against the targets configured ON that health check (rule 226): `out-of-sla` = alive with latency / jitter / loss ABOVE a target (no target = never), `down` = the check calls it dead. `== out-of-sla` alerts on SLA misses only; `!= in-sla` on misses and dead members. Same filters and rule 90 / 98 handling as `sdwanMemberState` |
 
 Interface conditions match `ifNamePattern` against the port's **name or description**. Several
 terms joined by `|` match any of them (rule 124), e.g. `"wan1 | ATT EPLS"`.
